@@ -1,8 +1,8 @@
 <img src="docs/icon.png" alt="Sonic the Hedgehog icon" width="128" height="128" align="right"/>
 
-# Sonic the Hedgehog (Xbox 360, 2006) â€” native PC recompilation (static recomp) on Any360
+# Sonic the Hedgehog (Xbox 360, 2006) — native PC recompilation (static recomp) on Any360
 
-**Status: Non-functional** â€” recompiled and building; not yet booting.
+**Status: Alpha** — boots to the title screen on Any360 (Vulkan renderer, every system call on `any360::sys`); menus and gameplay not checked yet.
 
 **Sonic the Hedgehog (2006) on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. It starts from a recompilation of the game's `default.xex` with ReXGlue v0.10.0, built directly on Any360 from its first day.
 
@@ -35,7 +35,7 @@
 
 - [ReXGlue](https://github.com/rexglue/rexglue-sdk): the recompiler and its runtime.
 - [Any360](https://github.com/GaetanVigner/Any360): the native system calls, renderer and host.
-- Sonic the Hedgehog is Â© SEGA. This project is not affiliated with or endorsed by SEGA.
+- Sonic the Hedgehog is © SEGA. This project is not affiliated with or endorsed by SEGA.
 
 ## License
 
