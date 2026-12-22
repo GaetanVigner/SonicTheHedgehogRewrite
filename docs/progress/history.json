@@ -1,0 +1,32 @@
+[
+ {
+  "date": "2026-12-22",
+  "any360": "0.1.1007 (50e8e927)",
+  "system_calls": {
+   "total": 156,
+   "any360": 156,
+   "ready": 0,
+   "runtime": 0,
+   "stub": 0,
+   "missing": 0
+  },
+  "gpu_units": {
+   "total": 286,
+   "native": 285,
+   "bound": true
+  },
+  "functions": {
+   "total": 36855,
+   "native": 0,
+   "verified": 0,
+   "library": 5926,
+   "middleware": 0,
+   "recompiled": 30929
+  },
+  "game_functions": {
+   "total": 30929,
+   "native": 0,
+   "verified": 0
+  }
+ }
+]
