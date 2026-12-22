@@ -25,9 +25,9 @@ from dataclasses import dataclass, field
 ROOT = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 MANIFEST = os.path.join(ROOT, 'sonic06_manifest.toml')
 IMAGE_PATH = os.path.join(ROOT, 'out', 'image', 'default_image.bin')
-IMAGE_SHA256 = 'c534db4dae1e4a82abd0550e720fc37d1ec37b70907f8787a353f7adc398f4df'
+IMAGE_SHA256 = '5ac211f5465461d857b6bc40bcf13431dce77e2ee8e2eb016bedf4a00da0e9f7'
 IMAGE_BASE = 0x82000000
-IMAGE_SIZE = 0x1618000
+IMAGE_SIZE = 0xDA0000
 OVERRIDES = os.path.join(ROOT, 'config', 'overrides.toml')
 DISCOVERED = os.path.join(ROOT, 'config', 'discovered-functions.toml')
 REPORT = os.path.join(ROOT, 'out', 'missing-functions-report.txt')
