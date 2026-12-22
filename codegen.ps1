@@ -1,0 +1,15 @@
+# Generates the recompiled C++ of default.xex with the ReXGlue codegen into generated\default.
+# game\ is your own copy of the disc (a folder or a junction to it); nothing of the game is in this repository.
+param([string]$Sdk = 'F:\Any360\rexglue-sdk\win-amd64')
+$ErrorActionPreference = 'Stop'
+$root = $PSScriptRoot
+if (-not (Test-Path (Join-Path $root 'game\default.xex'))) {
+    throw 'Missing game\default.xex: extract the disc into game\ (or make game\ a junction to it).'
+}
+Push-Location $root
+try {
+    & (Join-Path $Sdk 'bin\rexglue.exe') codegen sonic06_manifest.toml --force --ignore-stamp
+    if ($LASTEXITCODE) { throw "Codegen failed ($LASTEXITCODE)" }
+} finally {
+    Pop-Location
+}

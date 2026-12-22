@@ -1,0 +1,8 @@
+# Manual analysis fixes for Sonic the Hedgehog (default.xex).
+
+[functions]
+# Branch targets the analyzer does not reach (tail branches into code with no .pdata entry).
+0x8256A6B0 = {}
+0x825C7050 = {}
+0x826940D8 = {}
+0x82914E88 = {}

@@ -1,0 +1,3 @@
+# Functions reached only through data pointers, vtables or lis/addi pairs (tools/find-missing-functions.py --apply-high).
+
+[functions]

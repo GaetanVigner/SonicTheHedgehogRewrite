@@ -1,0 +1,16 @@
+# Sonic the Hedgehog (2006, USA/Europe disc, default.xex), recompiled with ReXGlue v0.10.0 (codegen.ps1).
+# One code module: default.xex.
+
+[project]
+name = "sonic06"
+sdk_version = "0.10.0"
+game_root = "game"
+
+[entrypoint]
+file_path = "game/default.xex"
+out_directory_path = "generated/default"
+includes = ["config/overrides.toml", "config/discovered-functions.toml"]
+# The XDK C runtime's setjmp and longjmp: calls to them become the host's (Lua's error handling longjmps out of
+# every script error; without this the longjmp returns).
+setjmp_address = 0x826E5030
+longjmp_address = 0x826E4F10
