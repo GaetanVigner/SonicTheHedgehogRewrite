@@ -2,7 +2,7 @@
 
 # Sonic the Hedgehog (Xbox 360, 2006) — native PC recompilation (static recomp) on Any360
 
-**Status: Alpha** — boots to the title screen on Any360 (Vulkan renderer, every system call on `any360::sys`); menus and gameplay not checked yet.
+**Status: Alpha** — boots through the menus into the game on Any360 (Sonic's episode, Soleanna town: HUD, dialogue and pause menu work, 0 failed draws, ~50 FPS); action stages and the rest of the story not checked yet.
 
 **Sonic the Hedgehog (2006) on PC, as native code.** This is an Xbox 360 recompilation: the game's PowerPC executable is statically recompiled (a recomp, not an emulator) into a native PC port, then moved step by step onto [Any360](https://github.com/GaetanVigner/Any360), native Xbox 360 system calls and a Vulkan renderer, for Windows desktops, Linux and the Steam Deck. It starts from a recompilation of the game's `default.xex` with ReXGlue v0.10.0, built directly on Any360 from its first day.
 
