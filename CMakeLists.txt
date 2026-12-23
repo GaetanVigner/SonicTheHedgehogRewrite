@@ -50,6 +50,8 @@ set(SONIC06_SOURCES
     src/any360_graphics.cpp
     src/any360_system.cpp
     src/input_lock.cpp
+    src/xdk_natives.cpp
+    src/glyph_adapter.cpp
 )
 
 if(WIN32)
@@ -69,6 +71,16 @@ target_link_libraries(sonic06 PRIVATE any360_host_rexglue)
 # The C runtime functions Any360 has natives for, bound at build time. default.xex has no fibers (tools/xapi_fibers.py
 # finds none), so no any360_bind_xapi_fibers.
 any360_bind_xdk_crt(sonic06 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
+# D3DDevice_CreateTexture found by its instructions and bound on Any360's native (tools/d3d_textures.py).
+any360_bind_d3d_textures(sonic06 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
+# The pad prompts on Any360's glyph sets (src/glyph_adapter.cpp): the sets copied beside the executable.
+any360_copy_glyphs(sonic06)
+# The picture font reader of the glyph adapter, on fonts laid out as picture.pft (ctest).
+enable_testing()
+add_executable(sonic06_picture_font_tests tests/picture_font_tests.cpp)
+target_include_directories(sonic06_picture_font_tests PRIVATE "${CMAKE_CURRENT_SOURCE_DIR}/src")
+target_link_libraries(sonic06_picture_font_tests PRIVATE any360_sys)
+add_test(NAME sonic06_picture_font COMMAND sonic06_picture_font_tests)
 
 # -DSONIC06_ASAN=ON: AddressSanitizer over Any360's layers and this glue (not the recompiled title), to catch heap
 # corruption where it happens.

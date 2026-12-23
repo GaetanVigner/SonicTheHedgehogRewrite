@@ -33,7 +33,7 @@
 | **Host** | ReXGlue's loader, threads and window; Any360's own host is not started |
 | **Game code** | 0 of 30,929 functions rewritten in C++ (0%) |
 
-Updated 2026-12-22, built and tested with Any360 0.1.1007 (50e8e927). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
+Updated 2026-12-23, built and tested with Any360 0.1.1145 (9b3bf7b0). Every system call, module and rewritten function: [PROGRESS.md](docs/progress/PROGRESS.md). What is missing, step by step: [ROADMAP.md](docs/progress/ROADMAP.md). Function by function: [functions.csv](docs/progress/functions.csv).
 <!-- progress:end -->
 
 ## Tested
@@ -42,8 +42,9 @@ Updated 2026-12-22, built and tested with Any360 0.1.1007 (50e8e927). Every syst
 |---|---|---|
 | 2026-12-22 | 0.1.983 (7cbdb7ca) | Logos, title screen, main menu, Single Player, Episode Select, Sonic, the opening CG movie (Start skips it), then Soleanna town: HUD, dialogue box, pause menu. 1,435 draws a frame, 0 failed, 46-53 FPS (RTX 5070 Ti). |
 | 2026-12-22 | 0.1.1007 (50e8e927) | Rebuilt for x86-64-v3; same route on the Radeon (4 cores): Sonic runs around the town under a stick replay (camera, hint rings, NPC tips), 0 failed draws, no warning or error. |
+| 2026-12-23 | 0.1.1145 (9b3bf7b0) | The XDK library natives bound (`src/xdk_natives.cpp`) and the pad-prompt glyph adapter: same route to the town, 58 M calls checked against the game's own code (`--any360_xdk_verify`), 0 different; the adapter hands the 10 button pictures to Any360's glyph pages at boot. |
 
-Not checked yet: action stages (Wave Ocean on), bosses, the Shadow and Silver episodes, the last story; audio; loading a save; Linux (the build files carry the other ports' Linux path, codegen skipped when the disc is absent; nothing built or run there).
+Not checked yet: the prompts redrawn on screen (no picture prompt on the route yet; a pad's set needs a visible run); XAudio's I3DL2 reverb and its process (bound, not reached on the route); action stages (Wave Ocean on), bosses, the Shadow and Silver episodes, the last story; audio; loading a save; Linux (the build files carry the other ports' Linux path, codegen skipped when the disc is absent; nothing built or run there).
 
 Unattended runs: `--any360_input_script="28:start,32:a,35:a,...,86:a,98:start,101:a,104:start,107:a"` (a every 3 s from 32 to 86) reaches the town at ~110-120 s from a fresh profile.
 
@@ -54,7 +55,8 @@ Unattended runs: `--any360_input_script="28:start,32:a,35:a,...,86:a,98:start,10
 | Recompiled | `default.xex` fully translated (the branch targets the analyzer misses are declared in [config/overrides.toml](config/overrides.toml), the functions reached only through pointers in [config/discovered-functions.toml](config/discovered-functions.toml), written by [tools/find-missing-functions.py](tools/find-missing-functions.py)); the C runtime's `setjmp` / `longjmp` (Lua's error handling) named in the manifest |
 | System calls | `any360::sys`, every group by default (`--any360_sys_groups=none` for ReXGlue's kernel) |
 | Graphics | `any360::gfx` by default (`--any360_gpu=false` for ReXGlue's GPU) |
-| Library functions | the C runtime natives Any360 has, bound at build time (`any360_bind_xdk_crt`); no fibers in this title |
+| Library functions | the C runtime natives Any360 has, bound at build time (`any360_bind_xdk_crt`, `any360_bind_d3d_textures`); the other XDK natives Any360 recognises here (CRT, XAPI, XAudio, libpng, zlib and D3D state on this title's device layout, `src/d3d_layout.h`) in [src/xdk_natives.cpp](src/xdk_natives.cpp); no fibers in this title |
+| Input and prompts | the controllers through `any360::sys` (the bindings file and its mapper); the button pictures of `picture.pft` redrawn with Any360's glyph sets ([src/glyph_adapter.cpp](src/glyph_adapter.cpp), its reader tested by `tests/picture_font_tests.cpp`) |
 | Game code | not started |
 
 ## Credits
