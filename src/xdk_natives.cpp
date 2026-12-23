@@ -25,11 +25,19 @@ ANY360_XDK_BIND(826F1350, CrtIsnan)
 ANY360_XDK_BIND(826E7CC8, CrtSetExp)
 ANY360_XDK_BIND(826E7D40, CrtSptype)
 ANY360_XDK_BIND(826E49D0, CrtStrchr)
+ANY360_XDK_BIND(826DFCE0, CrtStrncpy)
+ANY360_XDK_BIND(826DFBF0, CrtStrrchr)
 ANY360_XDK_BIND(826E54B8, CrtStrncat)
 ANY360_XDK_BIND(826E42E0, CrtTolower)
 ANY360_XDK_BIND(826E44B8, CrtToupper)
 ANY360_XDK_BIND(826E2100, CrtWcslen)
 ANY360_XDK_BIND(82914C78, CrtWcsncpy)
+
+// asin and atan2, with their coefficient tables.
+static constexpr ::any360::xdk::CrtAsinBuild kAsin{0x82B8DB70};
+ANY360_XDK_BIND_WITH(826E02A8, CrtAsin, kAsin)
+static constexpr ::any360::xdk::CrtAtan2Build kAtan2{0x82B8DBF0};
+ANY360_XDK_BIND_WITH(826E0460, CrtAtan2, kAtan2)
 
 // XAPI: the last error, and XMemCpy with its byte step global (0x82B8F158).
 ANY360_XDK_BIND(82537D98, XapiGetLastError)
