@@ -1,25 +1,16 @@
-// Functions of the XDK's libraries done by Any360's host code (any360/host/xdk_natives.h, any360/host/d3d_draw.h)
+// Functions of the XDK's libraries done by Any360's host code (any360/host/xdk_natives.h)
 // instead of their recompiled code, beside the C runtime functions and the D3D GPU wait step any360_bind_xdk_crt
 // finds and the CreateTexture any360_bind_d3d_textures finds (CMakeLists.txt). Each binding keeps the function's own
 // code as its fallback; --any360_xdk_natives=false runs the functions' own code alone. Each address is the function
 // Any360's tools/native_recognise.py recognises (exact or layout match) as one another title binds (db/xdk.json).
 // The D3D natives read the device's fields through this runtime's layout (src/d3d_layout.h, generated from Any360's
 // titles/sonic06/d3d_layout.json); one that reads a field the layout does not map declines to the title's code.
-#include "any360/host/d3d_draw.h"
 #include "any360/host/xdk_natives.h"
 #include "d3d_layout.h"
 
 // The D3D device layout of this title's runtime, set before the title's first D3D call.
 [[maybe_unused]] static const bool kD3dLayoutSet =
     (::any360::host::rexglue::xdk::SetD3dLayout(sonic06_d3d::kLayout), true);
-
-// The guest function at `address` runs Any360's D3D handler `handler` (any360::host::rexglue::d3d_draw), with its
-// own code as the fallback.
-#define SONIC06_BIND_D3D(address, handler)                                                                  \
-  extern "C" void __imp__sub_##address(PPCContext& __restrict ctx, uint8_t* base);                         \
-  extern "C" void sub_##address(PPCContext& __restrict ctx, uint8_t* base) {                               \
-    ::any360::host::rexglue::d3d_draw::handler(ctx, base, &__imp__sub_##address);                          \
-  }
 
 namespace {
 namespace xs = ::any360::host::rexglue::xdk::d3d_state;
@@ -73,25 +64,11 @@ ANY360_XDK_BIND_WITH(8253F5B8, D3dDirtyConstants, sonic06_d3d::kLayout.command_c
 ANY360_XDK_BIND_WITH(8253F218, D3dDirtyWords, sonic06_d3d::kLayout.command_cursor)
 ANY360_XDK_BIND(8253E798, D3dState<xs::FlushCpuRange>)
 
-// Resources: type, format block, dimensions, level sizes, reference counts, the shaders' link.
+// Resources: type, format block, dimensions, level sizes.
 ANY360_XDK_BIND(8253AE08, D3dState<xs::ResourceType>)
 ANY360_XDK_BIND(82538DD0, D3dState<xs::FormatBlock>)
 ANY360_XDK_BIND(82538C98, D3dState<xs::TextureDimensions>)
 ANY360_XDK_BIND(82538F78, D3dState<xs::TextureLevelBytes>)
-SONIC06_BIND_D3D(8253B3C0, ResourceAddRefOrOriginal)
-SONIC06_BIND_D3D(8253B438, ResourceReleaseOrOriginal)
-
-// The function D3DResource_Release calls on a resource whose count reached 0.
-extern "C" void sub_8253AE98(PPCContext& __restrict ctx, uint8_t* base);
-[[maybe_unused]] static const bool kDestroyResourceSet =
-    (::any360::host::rexglue::d3d_draw::g_runtime.destroy_resource = &sub_8253AE98, true);
-
-// DrawVerticesUP, its BeginVertices and its copy of the vertices (the CRT's memcpy).
-ANY360_XDK_BIND(826FE5C0, D3dState<xs::DrawVerticesUp>)
-extern "C" void sub_826FE108(PPCContext& __restrict ctx, uint8_t* base);
-extern "C" void sub_826DF680(PPCContext& __restrict ctx, uint8_t* base);
-[[maybe_unused]] static const bool kDrawUpSet =
-    (xs::g_begin_vertices = &sub_826FE108, xs::g_vertex_copy = &sub_826DF680, true);
 
 // Render state setters.
 ANY360_XDK_BIND(825414A0, D3dState<xs::BlendEnable>)
