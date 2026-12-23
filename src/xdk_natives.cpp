@@ -81,7 +81,7 @@ ANY360_XDK_BIND_WITH(8253F5B8, D3dDirtyConstants, sonic06_d3d::kLayout.command_c
 ANY360_XDK_BIND_WITH(8253F218, D3dDirtyWords, sonic06_d3d::kLayout.command_cursor)
 ANY360_XDK_BIND(8253E798, D3dState<xs::FlushCpuRange>)
 
-// Resources: type, format block, dimensions, level sizes, reference counts, the shaders' link.
+// Resources: type, format block, dimensions, level sizes, reference counts.
 ANY360_XDK_BIND(8253AE08, D3dState<xs::ResourceType>)
 ANY360_XDK_BIND(82538DD0, D3dState<xs::FormatBlock>)
 ANY360_XDK_BIND(82538C98, D3dState<xs::TextureDimensions>)
