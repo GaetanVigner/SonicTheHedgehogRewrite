@@ -43,6 +43,7 @@ ANY360_XDK_BIND(82914C78, CrtWcsncpy)
 // XAPI: the last error, and XMemCpy with its byte step global (0x82B8F158).
 ANY360_XDK_BIND(82537D98, XapiGetLastError)
 ANY360_XDK_BIND(82537D48, XapiSetLastError)
+ANY360_XDK_BIND_WITH(826FC568, XMemCpy, 0x82B8F158u)
 
 // XAudio (tools/xaudio_bindings.py sonic06): the mix with its lock 0x82D3B048 and XMemSet's step global 0x82B8F15C,
 // its ramp (form A), the I3DL2 reverb (build D), all on fused vmaddfp; the I3DL2 process under the mix's lock calling
