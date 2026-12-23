@@ -80,7 +80,6 @@ ANY360_XDK_BIND(82538C98, D3dState<xs::TextureDimensions>)
 ANY360_XDK_BIND(82538F78, D3dState<xs::TextureLevelBytes>)
 SONIC06_BIND_D3D(8253B3C0, ResourceAddRefOrOriginal)
 SONIC06_BIND_D3D(8253B438, ResourceReleaseOrOriginal)
-SONIC06_BIND_D3D(8253FEB8, LinkShadersOrOriginal)
 
 // The function D3DResource_Release calls on a resource whose count reached 0.
 extern "C" void sub_8253AE98(PPCContext& __restrict ctx, uint8_t* base);
