@@ -70,7 +70,7 @@ add_subdirectory("${SONIC06_ANY360_DIR}/layer/sys" any360 EXCLUDE_FROM_ALL)
 target_link_libraries(sonic06 PRIVATE any360_host_rexglue)
 # The C runtime functions Any360 has natives for, bound at build time. default.xex has no fibers (tools/xapi_fibers.py
 # finds none), so no any360_bind_xapi_fibers.
-any360_bind_xdk_crt(sonic06 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
+any360_bind_xdk_crt(sonic06 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default" 826DEA00 826DEAD8)
 # D3DDevice_CreateTexture found by its instructions and bound on Any360's native (tools/d3d_textures.py).
 any360_bind_d3d_textures(sonic06 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
 # The pad prompts on Any360's glyph sets (src/glyph_adapter.cpp): the sets copied beside the executable.
