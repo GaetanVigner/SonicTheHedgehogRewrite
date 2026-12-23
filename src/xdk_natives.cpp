@@ -5,7 +5,9 @@
 // Any360's tools/native_recognise.py recognises (exact or layout match) as one another title binds (db/xdk.json).
 // The D3D natives read the device's fields through this runtime's layout (src/d3d_layout.h, generated from Any360's
 // titles/sonic06/d3d_layout.json); one that reads a field the layout does not map declines to the title's code.
+#include "any360/host/d3d_cases.h"
 #include "any360/host/d3d_draw.h"
+#include "any360/host/d3d_selftest.h"
 #include "any360/host/xdk_natives.h"
 #include "d3d_layout.h"
 
@@ -100,6 +102,14 @@ extern "C" void sub_826FE108(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void sub_826DF680(PPCContext& __restrict ctx, uint8_t* base);
 [[maybe_unused]] static const bool kDrawUpSet =
     (xs::g_begin_vertices = &sub_826FE108, xs::g_vertex_copy = &sub_826DF680, true);
+
+// The D3D self-test's cases (--any360_d3d_selftest): each function against its own code on generated inputs.
+namespace {
+namespace cs = ::any360::host::rexglue::d3d::state;
+}  // namespace
+ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_8253B3C0, state::ResourceRefCountCase<false>);
+ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_8253B438, state::ResourceRefCountCase<true>);
+ANY360_D3D_CASE(draw_vertices_up, "DrawVerticesUP", __imp__sub_826FE5C0, State<xs::DrawVerticesUp, cs::DrawUps>);
 
 // Render state setters.
 ANY360_XDK_BIND(825414A0, D3dState<xs::BlendEnable>)
