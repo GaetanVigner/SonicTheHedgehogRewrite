@@ -59,7 +59,6 @@ ANY360_XDK_BIND_XAUDIO_MIX_RAMP(82565638, kA, kFused)
 ANY360_XDK_BIND_XAUDIO_XMA_SUBMIT(8255CF10, kSpills)
 
 // The D3D runtime: command buffer writers.
-ANY360_XDK_BIND(825455F0, D3dBufferAppend)
 ANY360_XDK_BIND(8253E260, D3dState<xs::Reserve>)
 ANY360_XDK_BIND(825466E8, D3dState<xs::GpuBeginShaderConstantF4>)
 ANY360_XDK_BIND(82546818, D3dSetShaderConstants)
@@ -94,6 +93,14 @@ namespace cs = ::any360::host::rexglue::d3d::state;
 ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_8253B3C0, state::ResourceRefCountCase<false>);
 ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_8253B438, state::ResourceRefCountCase<true>);
 ANY360_D3D_CASE(draw_vertices_up, "DrawVerticesUP", __imp__sub_826FE5C0, State<xs::DrawVerticesUp, cs::DrawUps>);
+ANY360_D3D_CASE(reserve, "Reserve", __imp__sub_8253E260, State<xs::Reserve, cs::ReserveInputs>);
+ANY360_D3D_CASE(begin_shader_constant_f4, "GpuBeginShaderConstantF4", __imp__sub_825466E8,
+                State<xs::GpuBeginShaderConstantF4, cs::ShaderConstantF4Inputs>);
+ANY360_D3D_CASE(set_shader_constants, "D3D set shader constants", __imp__sub_82546818, state::SetShaderConstants);
+ANY360_D3D_CASE(dirty_constants, "D3D dirty constants", __imp__sub_8253F5B8,
+                state::DirtyUpload<40, false>);
+ANY360_D3D_CASE(dirty_words, "D3D dirty words", __imp__sub_8253F218,
+                state::DirtyUpload<40, true>);
 
 // Render state setters.
 ANY360_XDK_BIND(825414A0, D3dState<xs::BlendEnable>)
