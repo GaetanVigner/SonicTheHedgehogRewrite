@@ -93,6 +93,8 @@ namespace cs = ::any360::host::rexglue::d3d::state;
 ANY360_D3D_CASE(resource_addref, "Resource AddRef", __imp__sub_8253B3C0, state::ResourceRefCountCase<false>);
 ANY360_D3D_CASE(resource_release, "Resource Release", __imp__sub_8253B438, state::ResourceRefCountCase<true>);
 ANY360_D3D_CASE(draw_vertices_up, "DrawVerticesUP", __imp__sub_826FE5C0, State<xs::DrawVerticesUp, cs::DrawUps>);
+ANY360_D3D_CASE(texture_level_bytes, "Texture level bytes", __imp__sub_82538F78,
+                State<xs::TextureLevelBytes, cs::TextureLevelInputs>);
 ANY360_D3D_CASE(reserve, "Reserve", __imp__sub_8253E260, State<xs::Reserve, cs::ReserveInputs>);
 ANY360_D3D_CASE(begin_shader_constant_f4, "GpuBeginShaderConstantF4", __imp__sub_825466E8,
                 State<xs::GpuBeginShaderConstantF4, cs::ShaderConstantF4Inputs>);
