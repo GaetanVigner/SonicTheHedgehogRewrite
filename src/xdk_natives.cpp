@@ -115,11 +115,11 @@ ANY360_D3D_CASE(texture_level_bytes, "Texture level bytes", __imp__sub_82538F78,
 ANY360_D3D_CASE(reserve, "Reserve", __imp__sub_8253E260, State<xs::Reserve, cs::ReserveInputs>);
 ANY360_D3D_CASE(begin_shader_constant_f4, "GpuBeginShaderConstantF4", __imp__sub_825466E8,
                 State<xs::GpuBeginShaderConstantF4, cs::ShaderConstantF4Inputs>);
-ANY360_D3D_CASE(set_shader_constants, "D3D set shader constants", __imp__sub_82546818, state::SetShaderConstants);
+ANY360_D3D_CASE(set_shader_constants, "D3D set shader constants", __imp__sub_82546818, SetShaderConstants);
 ANY360_D3D_CASE(dirty_constants, "D3D dirty constants", __imp__sub_8253F5B8,
-                state::DirtyUpload<40, false>);
+                DirtyUpload<40, false>);
 ANY360_D3D_CASE(dirty_words, "D3D dirty words", __imp__sub_8253F218,
-                state::DirtyUpload<40, true>);
+                DirtyUpload<40, true>);
 // The recording buffer's append (xdk::D3dBufferAppend, 825455F0): r3 the buffer {+0 data, +4 used, +8 capacity,
 // +12 most used, +16 error}, r4 the source (0: nothing to copy), r5 the bytes. All of it in the case's scratch, the
 // buffer, the destination and the source apart (the replacement declines overlaps): copies that fit, a capacity of 0
