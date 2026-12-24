@@ -141,7 +141,7 @@ void TracePages(const std::set<uint32_t>& pictures) {
     uint32_t fetch[6] = {};
     for (uint32_t i = 0; d3d && i < 6; ++i) fetch[i] = U32(d3d + kFetch + 4 * i);
     const any360::gfx::GlyphPage page = ReadPicture(picture);
-    const auto patch = page.base ? any360::gfx::TexturePatches::Global().Find(page.base & 0x1FFFFFFFu) : nullptr;
+    const auto patch = page.base ? any360::gfx::TexturePatches::Global().Find(page.base) : nullptr;
     REXLOG_INFO(
         "Sonic glyph trace: font {:08X} texture {:08X} d3d {:08X} fetch {:08X} {:08X} {:08X} {:08X} {:08X} {:08X}; page "
         "{:08X} {}x{} {} cells; patch {}",
