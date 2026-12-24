@@ -20,20 +20,26 @@
 #include <cstring>
 #include <mutex>
 #include <set>
+#include <string>
 #include <string_view>
 #include <thread>
 #include <vector>
 
+#include <rex/cvar.h>
 #include <rex/logging.h>
 #include <rex/runtime.h>
 
 #include "any360/gfx/glyph_pages.h"
+#include "any360/gfx/texture_patches.h"
 #include "any360/host/rexglue.h"
 #include "picture_font.h"
 
 #ifdef _WIN32
 #include <windows.h>
 #endif
+
+REXCVAR_DEFINE_BOOL(sonic06_glyph_trace, false, "Kernel",
+                    "Sonic: log the picture fonts' pages and the texture patch Any360 holds for each, every 2 s");
 
 namespace sonic06 {
 namespace {
@@ -128,6 +134,25 @@ bool SamePages(const std::vector<any360::gfx::GlyphPage>& a, const std::vector<a
   return true;
 }
 
+void TracePages(const std::set<uint32_t>& pictures) {
+  for (uint32_t picture : pictures) {
+    const uint32_t texture = U32(picture + kPictureTexture);
+    const uint32_t d3d = texture ? U32(texture + kTextureD3d) : 0;
+    uint32_t fetch[6] = {};
+    for (uint32_t i = 0; d3d && i < 6; ++i) fetch[i] = U32(d3d + kFetch + 4 * i);
+    const any360::gfx::GlyphPage page = ReadPicture(picture);
+    const auto patch = page.base ? any360::gfx::TexturePatches::Global().Find(page.base & 0x1FFFFFFFu) : nullptr;
+    REXLOG_INFO(
+        "Sonic glyph trace: font {:08X} texture {:08X} d3d {:08X} fetch {:08X} {:08X} {:08X} {:08X} {:08X} {:08X}; page "
+        "{:08X} {}x{} {} cells; patch {}",
+        picture, texture, d3d, fetch[0], fetch[1], fetch[2], fetch[3], fetch[4], fetch[5], page.base, page.width,
+        page.height, page.cells.size(),
+        patch ? fmt::format("{}x{} scale {} {} regions version {}", patch->width, patch->height, patch->scale,
+                            patch->regions.size(), patch->version)
+              : std::string("none"));
+  }
+}
+
 std::mutex g_mutex;
 std::condition_variable g_wake;
 std::set<uint32_t> g_pictures;  // the TextFontPicture objects loaded and not destroyed
@@ -136,10 +161,15 @@ std::thread g_thread;
 
 void Run() {
   std::vector<any360::gfx::GlyphPage> shown;
+  auto next_trace = std::chrono::steady_clock::now();
   std::unique_lock lock(g_mutex);
   while (!g_stop) {
     g_wake.wait_for(lock, std::chrono::milliseconds(500));
     if (g_stop) break;
+    if (REXCVAR_GET(sonic06_glyph_trace) && std::chrono::steady_clock::now() >= next_trace) {
+      next_trace = std::chrono::steady_clock::now() + std::chrono::seconds(2);
+      TracePages(g_pictures);
+    }
     std::vector<any360::gfx::GlyphPage> pages;
     for (uint32_t picture : g_pictures) {
       any360::gfx::GlyphPage page = ReadPicture(picture);
