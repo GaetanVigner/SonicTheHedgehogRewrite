@@ -43,7 +43,6 @@ ANY360_XDK_BIND(826E42E0, CrtTolower)
 ANY360_XDK_BIND(826E44B8, CrtToupper)
 ANY360_XDK_BIND(826E2100, CrtWcslen)
 ANY360_XDK_BIND(82914C78, CrtWcsncpy)
-ANY360_XDK_BIND(826DF680, CrtMemcpy)
 
 // asin and atan2, with their coefficient tables.
 static constexpr ::any360::xdk::CrtAsinBuild kAsin{0x82B8DB70};
