@@ -30,14 +30,19 @@ using ::any360::xdk::D3dBlendField;
 }  // namespace
 
 // The C runtime functions tools/xdk_crt.py does not find by signature here.
+ANY360_XDK_BIND(826F1330, CrtFinite)
 ANY360_XDK_BIND(826E7CF0, CrtGetExp)
+ANY360_XDK_BIND(826F1350, CrtIsnan)
 ANY360_XDK_BIND(826E7CC8, CrtSetExp)
+ANY360_XDK_BIND(826E7D40, CrtSptype)
 ANY360_XDK_BIND(826E49D0, CrtStrchr)
 ANY360_XDK_BIND(826DFCE0, CrtStrncpy)
 ANY360_XDK_BIND(826DFBF0, CrtStrrchr)
+ANY360_XDK_BIND(826E54B8, CrtStrncat)
 ANY360_XDK_BIND(826E42E0, CrtTolower)
 ANY360_XDK_BIND(826E44B8, CrtToupper)
 ANY360_XDK_BIND(826E2100, CrtWcslen)
+ANY360_XDK_BIND(82914C78, CrtWcsncpy)
 ANY360_XDK_BIND(826DF680, CrtMemcpy)
 
 // asin and atan2, with their coefficient tables.
@@ -52,13 +57,26 @@ ANY360_XDK_BIND(82537D48, XapiSetLastError)
 ANY360_XDK_BIND_WITH(826FC568, XMemCpy, 0x82B8F158u)
 
 // XAudio (tools/xaudio_bindings.py sonic06): the mix with its lock 0x82D3B048 and XMemSet's step global 0x82B8F15C,
-// and its ramp (form A), both on fused vmaddfp.
+// its ramp (form A), the I3DL2 reverb (build D), all on fused vmaddfp; the I3DL2 process under the mix's lock calling
+// that reverb; the block fills.
 ANY360_XDK_BIND_XAUDIO_MIX(82565760, 0x82D3B048, 0x82B8F15C, kFused)
 ANY360_XDK_BIND_XAUDIO_MIX_RAMP(82565638, kA, kFused)
+ANY360_XDK_BIND_XAUDIO_I3DL2(82562E70, kD, kFused)
+ANY360_XDK_BIND_XAUDIO_I3DL2_PROCESS(82564590, 0x82D3B048, 82562E70)
 // XAudio's XMA submit, with its stack slots (r3 at r1 + 20, the last context at r1 - 16).
 ANY360_XDK_BIND_XAUDIO_XMA_SUBMIT(8255CF10, kSpills)
+ANY360_XDK_BIND_WITH(82566BC0, XAudioFill, 256u)
+ANY360_XDK_BIND_WITH(82566A88, XAudioFill, 512u)
+ANY360_XDK_BIND_WITH(82566C28, XAudioFill, 1024u)
+ANY360_XDK_BIND_WITH(82566B58, XAudioFill, 2048u)
+ANY360_XDK_BIND_WITH(82566C90, XAudioFill, 4096u)
+
+// libpng's row filter and zlib's inflate_fast, D3DX's copies.
+ANY360_XDK_BIND(82723230, PngReadFilterRow)
+ANY360_XDK_BIND(8272F088, ZlibInflateFast)
 
 // The D3D runtime: command buffer writers.
+ANY360_XDK_BIND(825455F0, D3dBufferAppend)
 ANY360_XDK_BIND(8253E260, D3dState<xs::Reserve>)
 ANY360_XDK_BIND(825466E8, D3dState<xs::GpuBeginShaderConstantF4>)
 ANY360_XDK_BIND(82546818, D3dSetShaderConstants)
@@ -79,8 +97,8 @@ extern "C" void sub_8253AE98(PPCContext& __restrict ctx, uint8_t* base);
 [[maybe_unused]] static const bool kDestroyResourceSet =
     (::any360::host::rexglue::d3d_draw::g_runtime.destroy_resource = &sub_8253AE98, true);
 
-// DrawVerticesUP's BeginVertices and its copy of the vertices (the CRT's memcpy), for its self-test case; DrawVerticesUP
-// itself runs its own code.
+// DrawVerticesUP, its BeginVertices and its copy of the vertices (the CRT's memcpy).
+ANY360_XDK_BIND(826FE5C0, D3dState<xs::DrawVerticesUp>)
 extern "C" void sub_826FE108(PPCContext& __restrict ctx, uint8_t* base);
 extern "C" void sub_826DF680(PPCContext& __restrict ctx, uint8_t* base);
 [[maybe_unused]] static const bool kDrawUpSet =
