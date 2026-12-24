@@ -72,6 +72,9 @@ target_link_libraries(sonic06 PRIVATE any360_host_rexglue)
 any360_bind_xdk_crt(sonic06 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
 # D3DDevice_CreateTexture found by its instructions and bound on Any360's native (tools/d3d_textures.py).
 any360_bind_d3d_textures(sonic06 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
+# The D3D device layout of this runtime (d3d_layout.h, sonic06_d3d::kLayout), written at build time from Any360's
+# titles/sonic06/d3d_layout.json.
+any360_d3d_layout(sonic06 sonic06 "${CMAKE_CURRENT_SOURCE_DIR}/generated/default")
 # The pad prompts on Any360's glyph sets (src/glyph_adapter.cpp): the sets copied beside the executable.
 any360_copy_glyphs(sonic06)
 # The picture font reader of the glyph adapter, on fonts laid out as picture.pft (ctest).

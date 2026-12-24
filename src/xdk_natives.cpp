@@ -3,8 +3,9 @@
 // finds and the CreateTexture any360_bind_d3d_textures finds (CMakeLists.txt). Each binding keeps the function's own
 // code as its fallback; --any360_xdk_natives=false runs the functions' own code alone. Each address is the function
 // Any360's tools/native_recognise.py recognises (exact or layout match) as one another title binds (db/xdk.json).
-// The D3D natives read the device's fields through this runtime's layout (src/d3d_layout.h, generated from Any360's
-// titles/sonic06/d3d_layout.json); one that reads a field the layout does not map declines to the title's code.
+// The D3D natives read the device's fields through this runtime's layout (d3d_layout.h, which any360_d3d_layout
+// writes at build time from Any360's titles/sonic06/d3d_layout.json); one that reads a field the layout does not map
+// declines to the title's code.
 #include "any360/host/d3d_cases.h"
 #include "any360/host/d3d_draw.h"
 #include "any360/host/d3d_selftest.h"
