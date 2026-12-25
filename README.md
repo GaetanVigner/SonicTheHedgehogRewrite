@@ -61,6 +61,11 @@ Unattended runs: `--any360_input_script="28:start,32:a,35:a,...,86:a,98:start,10
 | Input and prompts | the controllers through `any360::sys` (the bindings file and its mapper); the button pictures of `picture.pft` redrawn with Any360's glyph sets ([src/glyph_adapter.cpp](src/glyph_adapter.cpp), its reader tested by `tests/picture_font_tests.cpp`) |
 | Game code | not started |
 
+### What still runs on ReXGlue
+
+- The runtime's base: the recompiled code's context and memory, startup, the window, logging and settings.
+- 11 of the game's 156 imports, all video calls that `any360::sys` has but no Any360 binding include binds yet, so ReXGlue's runtime answers them: `VdEnableDisableClockGating`, `VdGetCurrentDisplayGamma`, `VdGetCurrentDisplayInformation`, `VdIsHSIOTrainingSucceeded`, `VdPersistDisplay`, `VdQueryVideoFlags`, `VdQueryVideoMode`, `VdRetrainEDRAM`, `VdRetrainEDRAMWorker`, `VdSetDisplayMode`, `XGetVideoMode`. Any360's opt-in binding for them is in progress. No import is missing from Any360, and none is online-only.
+
 ## Credits
 
 - [ReXGlue](https://github.com/rexglue/rexglue-sdk): the recompiler and its runtime.
