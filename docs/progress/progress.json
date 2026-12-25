@@ -1,11 +1,12 @@
 {
  "title": "Sonic the Hedgehog (2006)",
- "date": "2026-12-22",
- "any360": "0.1.1007 (50e8e927)",
+ "date": "2026-12-25",
+ "any360": "0.1.1391 (20f18942)",
  "system_calls": {
   "total": 156,
-  "any360": 156,
+  "any360": 145,
   "ready": 0,
+  "unbound": 11,
   "runtime": 0,
   "stub": 0,
   "missing": 0
@@ -17,23 +18,23 @@
  },
  "functions": {
   "total": 36855,
-  "native": 0,
+  "native": 74,
   "verified": 0,
-  "library": 5926,
-  "middleware": 0,
-  "recompiled": 30929
+  "library": 5872,
+  "middleware": 4742,
+  "recompiled": 26167
  },
  "game_functions": {
-  "total": 30929,
-  "native": 0,
+  "total": 26168,
+  "native": 1,
   "verified": 0
  },
  "instructions": {
   "total": 2515907,
-  "native": 0,
+  "native": 4650,
   "verified": 0,
-  "library": 587194,
-  "middleware": 0,
-  "recompiled": 1928713
+  "library": 585582,
+  "middleware": 304670,
+  "recompiled": 1621005
  }
 }

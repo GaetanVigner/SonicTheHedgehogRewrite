@@ -1,10 +1,20 @@
 # Sonic the Hedgehog (2006): roadmap
 
-Generated on 2026-12-22 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
+Generated on 2026-12-25 with [PROGRESS.md](PROGRESS.md). The rewrite is done when nothing of the Xbox 360 or of ReXGlue's runtime is left under the game: every system call on `any360::sys`, graphics on `any360::gfx`, Any360 as the host, and the game's code as portable C++. Steps are in working order; each lists what it still needs.
 
 ## 1. System calls on any360::sys
 
-All 156 imports run on `any360::sys` (all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel)).
+145 of 156 imports run on `any360::sys`; 11 do not yet.
+
+| Group | Calls to switch | Ready in Any360 | In Any360, not bound | Missing in Any360 |
+|---|---|---|---|---|
+| video | 11 | 0 | 11 | 0 |
+
+<details><summary>video: 11 calls</summary>
+
+`VdEnableDisableClockGating` (unbound) `VdGetCurrentDisplayGamma` (unbound) `VdGetCurrentDisplayInformation` (unbound) `VdIsHSIOTrainingSucceeded` (unbound) `VdPersistDisplay` (unbound) `VdQueryVideoFlags` (unbound) `VdQueryVideoMode` (unbound) `VdRetrainEDRAM` (unbound) `VdRetrainEDRAMWorker` (unbound) `VdSetDisplayMode` (unbound) `XGetVideoMode` (unbound)
+
+</details>
 
 ## 2. Graphics on any360::gfx
 
@@ -35,28 +45,39 @@ SDK code linked into the executable is not decompiled: Any360 provides the same 
 
 | Library range | Functions | Instructions | Replaced | Verified in the sandbox | Left |
 |---|---|---|---|---|---|
-| XDK D3DX and XGraphics (shader compiler) | 4,179 | 477,244 | 0 | 0 | 4,179 |
-| XDK audio (XAudio, XMA) | 474 | 36,513 | 0 | 0 | 474 |
-| C runtime (CRT) | 513 | 33,359 | 0 | 0 | 513 |
-| XDK D3D runtime | 626 | 33,350 | 0 | 0 | 626 |
-| XAPI (Win32 layer over the kernel and XAM) | 134 | 6,728 | 0 | 0 | 134 |
+| XDK D3DX and XGraphics (shader compiler) | 4,179 | 477,244 | 2 | 0 | 4,177 |
+| XDK audio (XAudio, XMA) | 474 | 36,513 | 10 | 0 | 464 |
+| C runtime (CRT) | 513 | 33,359 | 16 | 0 | 497 |
+| XDK D3D runtime | 626 | 33,350 | 42 | 0 | 584 |
+| XAPI (Win32 layer over the kernel and XAM) | 134 | 6,728 | 3 | 0 | 131 |
+| zlib 1.2.3 | 8 | 2,690 | 0 | 0 | 8 |
+| XDK Xbox Live and voice (XOnline, XHV) | 11 | 325 | 0 | 0 | 11 |
+
+Third-party middleware the game links (physics, AI, scripting, video and the like) is neither the game's own code nor something Any360 provides. It is not rewritten function by function: it stays recompiled, or is replaced by the vendor's library for the target platform (or an open implementation) once the game's code around it is portable.
+
+| Middleware | Functions | Instructions |
+|---|---|---|
+| Havok Physics (3.x) | 2,147 | 158,423 |
+| Kynapse (AI) (version not established) | 1,679 | 106,383 |
+| CRI Audio 2.02.11, criHeap 0.84.01 and CRI Base 1.00.04 (CRIWARE) | 541 | 22,065 |
+| Lua 5.0 | 375 | 17,799 |
 
 ## 5. Game code as portable C++
 
-30,929 of 30,929 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
+26,167 of 26,168 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
 
 | Module | Functions left | Instructions left | Rewritten | Verified |
 |---|---|---|---|---|
 | code 824xxxxx | 4,658 | 264,042 | 0 | 0 |
-| code 826xxxxx | 4,251 | 233,603 | 0 | 0 |
 | code 822xxxxx | 4,093 | 256,902 | 0 | 0 |
 | code 823xxxxx | 3,826 | 259,320 | 0 | 0 |
-| code 825xxxxx | 3,638 | 179,559 | 0 | 0 |
-| code 828xxxxx | 3,559 | 260,398 | 0 | 0 |
 | code 821xxxxx | 3,368 | 161,511 | 0 | 0 |
-| code 82Axxxxx | 1,817 | 81,254 | 0 | 0 |
+| code 825xxxxx | 3,263 | 161,760 | 0 | 0 |
+| code 826xxxxx | 2,563 | 124,507 | 1 | 0 |
+| code 828xxxxx | 2,164 | 141,869 | 0 | 0 |
 | code 827xxxxx | 1,169 | 200,465 | 0 | 0 |
-| code 829xxxxx | 528 | 20,991 | 0 | 0 |
+| code 82Axxxxx | 1,018 | 39,312 | 0 | 0 |
+| code 829xxxxx | 23 | 649 | 0 | 0 |
 | code 82Bxxxxx | 22 | 10,668 | 0 | 0 |
 
 Order of work: symbol recovery and library recognition first (they shrink this list), then leaf functions (no calls: each is checked alone), then their callers, module by module; every rewrite is bound over the recompiled function and proven equal in the guest sandbox before it replaces it (Any360's `pipeline/any360.py <title> select | decompile | bind | verify`).
