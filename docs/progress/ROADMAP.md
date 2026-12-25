@@ -6,9 +6,9 @@ Generated on 2026-12-25 with [PROGRESS.md](PROGRESS.md). The rewrite is done whe
 
 145 of 156 imports run on `any360::sys`; 11 do not yet.
 
-| Group | Calls to switch | Ready in Any360 | In Any360, not bound | Missing in Any360 |
-|---|---|---|---|---|
-| video | 11 | 0 | 11 | 0 |
+| Group | Calls to switch | Opt-in | Ready in Any360 | In Any360, not bound | Missing in Any360 |
+|---|---|---|---|---|---|
+| video | 11 | 0 | 0 | 11 | 0 |
 
 <details><summary>video: 11 calls</summary>
 
@@ -51,6 +51,7 @@ SDK code linked into the executable is not decompiled: Any360 provides the same 
 | XDK D3D runtime | 626 | 33,350 | 42 | 0 | 584 |
 | XAPI (Win32 layer over the kernel and XAM) | 134 | 6,728 | 3 | 0 | 131 |
 | zlib 1.2.3 | 8 | 2,690 | 0 | 0 | 8 |
+| library functions among the game code | 13 | 563 | 1 | 0 | 12 |
 | XDK Xbox Live and voice (XOnline, XHV) | 11 | 325 | 0 | 0 | 11 |
 
 Third-party middleware the game links (physics, AI, scripting, video and the like) is neither the game's own code nor something Any360 provides. It is not rewritten function by function: it stays recompiled, or is replaced by the vendor's library for the target platform (or an open implementation) once the game's code around it is portable.
@@ -64,20 +65,20 @@ Third-party middleware the game links (physics, AI, scripting, video and the lik
 
 ## 5. Game code as portable C++
 
-26,167 of 26,168 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
+26,155 of 26,155 game functions are still recompiled PowerPC. The list, function by function, is [functions.csv](functions.csv) (state `recompiled` or `verified`). By module, largest first:
 
 | Module | Functions left | Instructions left | Rewritten | Verified |
 |---|---|---|---|---|
 | code 824xxxxx | 4,658 | 264,042 | 0 | 0 |
 | code 822xxxxx | 4,093 | 256,902 | 0 | 0 |
 | code 823xxxxx | 3,826 | 259,320 | 0 | 0 |
-| code 821xxxxx | 3,368 | 161,511 | 0 | 0 |
-| code 825xxxxx | 3,263 | 161,760 | 0 | 0 |
-| code 826xxxxx | 2,563 | 124,507 | 1 | 0 |
+| code 821xxxxx | 3,366 | 161,474 | 0 | 0 |
+| code 825xxxxx | 3,261 | 161,722 | 0 | 0 |
+| code 826xxxxx | 2,559 | 124,188 | 0 | 0 |
 | code 828xxxxx | 2,164 | 141,869 | 0 | 0 |
 | code 827xxxxx | 1,169 | 200,465 | 0 | 0 |
-| code 82Axxxxx | 1,018 | 39,312 | 0 | 0 |
-| code 829xxxxx | 23 | 649 | 0 | 0 |
+| code 82Axxxxx | 1,015 | 39,176 | 0 | 0 |
+| code 829xxxxx | 22 | 639 | 0 | 0 |
 | code 82Bxxxxx | 22 | 10,668 | 0 | 0 |
 
 Order of work: symbol recovery and library recognition first (they shrink this list), then leaf functions (no calls: each is checked alone), then their callers, module by module; every rewrite is bound over the recompiled function and proven equal in the guest sandbox before it replaces it (Any360's `pipeline/any360.py <title> select | decompile | bind | verify`).

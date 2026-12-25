@@ -5,6 +5,7 @@
  "system_calls": {
   "total": 156,
   "any360": 145,
+  "opt-in": 0,
   "ready": 0,
   "unbound": 11,
   "runtime": 0,
@@ -20,21 +21,21 @@
   "total": 36855,
   "native": 74,
   "verified": 0,
-  "library": 5872,
+  "library": 5884,
   "middleware": 4742,
-  "recompiled": 26167
+  "recompiled": 26155
  },
  "game_functions": {
-  "total": 26168,
-  "native": 1,
+  "total": 26155,
+  "native": 0,
   "verified": 0
  },
  "instructions": {
   "total": 2515907,
   "native": 4650,
   "verified": 0,
-  "library": 585582,
+  "library": 586122,
   "middleware": 304670,
-  "recompiled": 1621005
+  "recompiled": 1620465
  }
 }

@@ -11,26 +11,26 @@ Generated on 2026-12-25 by [Any360](https://github.com/GaetanVigner/Any360)'s `t
 | System calls on `any360::sys` | 145 | 156 | 93% | all eight groups, by default (`--any360_sys_groups=none` for ReXGlue's kernel) |
 | Graphics on `any360::gfx` (GPU features Any360 handles) | 285 | 286 | 100% | by default (`--any360_gpu=false` for ReXGlue's GPU) |
 | Host (XEX loader, address space, threads, window, input, audio output) | 0 | 2 | 0% | ReXGlue's host runs the title; Any360 steps 13 and 14 |
-| Game functions rewritten in C++ | 1 | 26,168 | 0.00% | 0 more verified against the original in the sandbox |
-| Library functions (SDK, middleware) replaced | 73 | 5,945 | 1.2% | replaced as units, not decompiled |
+| Game functions rewritten in C++ | 0 | 26,155 | 0% | 0 more verified against the original in the sandbox |
+| Library functions (SDK, middleware) replaced | 74 | 5,958 | 1.2% | replaced as units, not decompiled |
 | Middleware functions (third-party physics, AI, scripting, video) | - | 4,742 | - | kept recompiled or relinked from the vendor's library, not rewritten |
 | Instructions of rewritten functions | 4,650 | 2,515,907 | 0.2% | PowerPC instructions of the original |
 
 ## System calls
 
-The 156 kernel and XAM functions the title imports, by the group a title switches to `any360::sys` at once. **any360**: on any360::sys in this title. **ready**: native in Any360, not switched on in this title yet. **unbound**: native in Any360, bound by nothing yet: ReXGlue's runtime answers it. **runtime**: ReXGlue's runtime, not in Any360. **stub**: a stub in every runtime. **missing**: provided by nothing.
+The 156 kernel and XAM functions the title imports, by the group a title switches to `any360::sys` at once. **any360**: on any360::sys in this title. **opt-in**: bound to any360::sys behind a flag that is off by default: ReXGlue's runtime answers it. **ready**: native in Any360, its binding not in this title yet. **unbound**: native in Any360, bound by nothing yet: ReXGlue's runtime answers it. **runtime**: ReXGlue's runtime, not in Any360. **stub**: a stub in every runtime. **missing**: provided by nothing.
 
-| Group | any360 | ready | unbound | runtime | stub | missing | Total |
-|---|---|---|---|---|---|---|---|
-| stateless | 27 | 0 | 0 | 0 | 0 | 0 | 27 |
-| files | 14 | 0 | 0 | 0 | 0 | 0 | 14 |
-| objects | 15 | 0 | 0 | 0 | 0 | 0 | 15 |
-| threads | 30 | 0 | 0 | 0 | 0 | 0 | 30 |
-| memory | 11 | 0 | 0 | 0 | 0 | 0 | 11 |
-| xam | 29 | 0 | 0 | 0 | 0 | 0 | 29 |
-| input | 2 | 0 | 0 | 0 | 0 | 0 | 2 |
-| audio | 7 | 0 | 0 | 0 | 0 | 0 | 7 |
-| video | 10 | 0 | 11 | 0 | 0 | 0 | 21 |
+| Group | any360 | opt-in | ready | unbound | runtime | stub | missing | Total |
+|---|---|---|---|---|---|---|---|---|
+| stateless | 27 | 0 | 0 | 0 | 0 | 0 | 0 | 27 |
+| files | 14 | 0 | 0 | 0 | 0 | 0 | 0 | 14 |
+| objects | 15 | 0 | 0 | 0 | 0 | 0 | 0 | 15 |
+| threads | 30 | 0 | 0 | 0 | 0 | 0 | 0 | 30 |
+| memory | 11 | 0 | 0 | 0 | 0 | 0 | 0 | 11 |
+| xam | 29 | 0 | 0 | 0 | 0 | 0 | 0 | 29 |
+| input | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 2 |
+| audio | 7 | 0 | 0 | 0 | 0 | 0 | 0 | 7 |
+| video | 10 | 0 | 0 | 11 | 0 | 0 | 0 | 21 |
 
 <details><summary>Every call</summary>
 
@@ -223,13 +223,13 @@ Every function of the executable by module (named address ranges; the rest by 1 
 | code 823xxxxx | game | 3,826 | 259,320 | 0 | 0 | 3,826 | 0% |
 | code 822xxxxx | game | 4,093 | 256,902 | 0 | 0 | 4,093 | 0% |
 | code 827xxxxx | game | 1,169 | 200,465 | 0 | 0 | 1,169 | 0% |
-| code 825xxxxx | game | 3,263 | 161,760 | 0 | 0 | 3,263 | 0% |
-| code 821xxxxx | game | 3,368 | 161,511 | 0 | 0 | 3,368 | 0% |
+| code 825xxxxx | game | 3,261 | 161,722 | 0 | 0 | 3,261 | 0% |
+| code 821xxxxx | game | 3,366 | 161,474 | 0 | 0 | 3,366 | 0% |
 | Havok Physics (3.x) | middleware | 2,147 | 158,423 | 0 | 0 | 2,147 | 0% |
 | code 828xxxxx | game | 2,164 | 141,869 | 0 | 0 | 2,164 | 0% |
-| code 826xxxxx | game | 2,564 | 124,530 | 1 | 0 | 2,563 | 0.04% |
+| code 826xxxxx | game | 2,559 | 124,188 | 0 | 0 | 2,559 | 0% |
 | Kynapse (AI) (version not established) | middleware | 1,679 | 106,383 | 0 | 0 | 1,679 | 0% |
-| code 82Axxxxx | game | 1,018 | 39,312 | 0 | 0 | 1,018 | 0% |
+| code 82Axxxxx | game | 1,015 | 39,176 | 0 | 0 | 1,015 | 0% |
 | XDK audio (XAudio, XMA) | library | 474 | 36,513 | 10 | 0 | 464 | 2.1% |
 | C runtime (CRT) | library | 513 | 33,359 | 16 | 0 | 497 | 3.1% |
 | XDK D3D runtime | library | 626 | 33,350 | 42 | 0 | 584 | 6.7% |
@@ -238,7 +238,8 @@ Every function of the executable by module (named address ranges; the rest by 1 
 | code 82Bxxxxx | game | 22 | 10,668 | 0 | 0 | 22 | 0% |
 | XAPI (Win32 layer over the kernel and XAM) | library | 134 | 6,728 | 3 | 0 | 131 | 2.2% |
 | zlib 1.2.3 | library | 8 | 2,690 | 0 | 0 | 8 | 0% |
-| code 829xxxxx | game | 23 | 649 | 0 | 0 | 23 | 0% |
+| code 829xxxxx | game | 22 | 639 | 0 | 0 | 22 | 0% |
+| library functions among the game code | library | 13 | 563 | 1 | 0 | 12 | 7.7% |
 | XDK Xbox Live and voice (XOnline, XHV) | library | 11 | 325 | 0 | 0 | 11 | 0% |
 
 <details><summary>The 74 rewritten functions</summary>
@@ -315,7 +316,7 @@ Every function of the executable by module (named address ranges; the rest by 1 
 | `826F1330` | C runtime (CRT) | 8 | `CrtFinite` | xdk_natives.cpp |
 | `826F1350` | C runtime (CRT) | 17 | `CrtIsnan` | xdk_natives.cpp |
 | `826FC568` | XAPI (Win32 layer over the kernel and XAM) | 204 | `XMemCpy` | xdk_natives.cpp |
-| `826FE5C0` | code 826xxxxx | 23 | `D3dState` | xdk_natives.cpp |
+| `826FE5C0` | library functions among the game code | 23 | `D3dState` | xdk_natives.cpp |
 | `82723230` | XDK D3DX and XGraphics (shader compiler) | 137 | `PngReadFilterRow` | xdk_natives.cpp |
 | `8272F088` | XDK D3DX and XGraphics (shader compiler) | 245 | `ZlibInflateFast` | xdk_natives.cpp |
 | `82914C78` | C runtime (CRT) | 23 | `CrtWcsncpy` | xdk_natives.cpp |
