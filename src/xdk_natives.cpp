@@ -92,6 +92,11 @@ ANY360_XDK_BIND(82538C98, D3dState<xs::TextureDimensions>)
 ANY360_XDK_BIND(82538F78, D3dState<xs::TextureLevelBytes>)
 SONIC06_BIND_D3D(8253B3C0, ResourceAddRefOrOriginal)
 SONIC06_BIND_D3D(8253B438, ResourceReleaseOrOriginal)
+// D3DResource_LockCpu: Any360 0.1.1476 or later only (before it, r3 lost its upper half).
+SONIC06_BIND_D3D(8253B080, ResourceLockOrOriginal)
+// D3D_LinkShaders in this runtime's form: arguments from r4, the no-link byte at 8, counts at 20, outputs at 9
+// (tools/d3d_link_shaders.py).
+ANY360_D3D_BIND(8253FEB8, LinkShadersWith<4, 8, 20, 9>)
 
 // The function D3DResource_Release calls on a resource whose count reached 0.
 extern "C" void sub_8253AE98(PPCContext& __restrict ctx, uint8_t* base);
@@ -124,6 +129,7 @@ ANY360_D3D_CASE(dirty_words, "D3D dirty words", __imp__sub_8253F218,
                 DirtyUpload<40, true>);
 extern "C" void __imp__sub_825455F0(PPCContext& __restrict ctx, uint8_t* base);
 ANY360_D3D_CASE(buffer_append, "buffer append", __imp__sub_825455F0, state::BufferAppend);
+ANY360_D3D_CASE(shader_link, "Shader link", __imp__sub_8253FEB8, state::ShaderLinkWith<4, 8, 20, 9>);
 
 // Render state setters.
 ANY360_XDK_BIND(825414A0, D3dState<xs::BlendEnable>)
